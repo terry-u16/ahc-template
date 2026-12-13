@@ -5,7 +5,7 @@
 
 - `annealing.rs`: 焼きなまし
 - `beam.rs`・`beam/`: ビームサーチ
-- `data_structures.rs`・`data_structures/`: 固定容量配列、整数集合、世代管理配列、Link-Cut Treeなど
+- `data_structures.rs`・`data_structures/`: 固定容量配列、整数集合、世代管理配列、Link-Cut Tree、RadixHeap（ダイクストラ法向けの最小値優先キュー）など
 - `diagnostics.rs`: 診断・計測
 - `geometry.rs`・`geometry/`: 整数座標の静的2次元KD-tree・Delaunay分割
 - `graph.rs`: グラフ
