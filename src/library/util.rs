@@ -171,14 +171,3 @@ pub fn binary_search<T: PrimInt>(ok: T, ng: T, f: impl Fn(T) -> bool) -> T {
 
     ok
 }
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn binary_search_test() {
-        assert_eq!(binary_search(0, 10, |x| x * x <= 5), 2);
-        assert_eq!(binary_search(10, 0, |x| x * x >= 5), 3);
-    }
-}

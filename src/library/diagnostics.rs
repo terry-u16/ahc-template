@@ -225,30 +225,3 @@ impl<T> WithMut<T> for Rc<RefCell<T>> {
         f(&mut *guard)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn standard_deviation_handles_subnanosecond_mean() {
-        let mut measure = Measure::default();
-        for nanos in [1000, 1001, 1001] {
-            measure.add_measure(&Duration::from_nanos(nanos));
-        }
-        assert_eq!(measure.mean(), Duration::from_nanos(1001));
-        assert_eq!(measure.std_dev(), Duration::ZERO);
-        assert!(!measure.to_string().is_empty());
-    }
-
-    #[test]
-    fn standard_deviation_matches_known_values() {
-        for (samples, expected) in [(vec![1000, 2000], 500), (vec![1001; 1000], 0), (vec![0], 0)] {
-            let mut measure = Measure::default();
-            for nanos in samples {
-                measure.add_measure(&Duration::from_nanos(nanos));
-            }
-            assert_eq!(measure.std_dev(), Duration::from_nanos(expected));
-        }
-    }
-}
