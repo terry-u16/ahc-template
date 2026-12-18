@@ -1,5 +1,8 @@
 [template]
-exclude = ["src/library/diagnostics.rs"]
+exclude = [
+    "src/library/diagnostics.rs",
+    "src/library/data_structures/radix_heap.rs",
+]
 name = "ahc-template"
 description = "A template for AHC"
 version = "0.1.0"
